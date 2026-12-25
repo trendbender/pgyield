@@ -1,0 +1,17 @@
+# systemd unit for the pgyield dispatcher. Copy to /etc/systemd/system/, adjust User and the environment file,
+# then: systemctl daemon-reload && systemctl enable --now pgyield
+# KillMode=process: stopping the dispatcher leaves running jobs alone; the next dispatcher picks them up.
+[Unit]
+Description=pgyield dispatcher
+After=network-online.target postgresql.service
+
+[Service]
+User=app
+EnvironmentFile=/etc/pgyield.env
+ExecStart=/usr/local/bin/pgyield serve --notify-cmd "/usr/local/bin/pgyield-notify"
+Restart=always
+RestartSec=5
+KillMode=process
+
+[Install]
+WantedBy=multi-user.target

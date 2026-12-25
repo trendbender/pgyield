@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pgyield"
+version = "0.1.0"
+description = "Job queue on PostgreSQL where deploys go first and heavy jobs yield at checkpoints (exit 75)."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+dependencies = ["psycopg[binary]>=3.1"]
+keywords = ["postgresql", "job queue", "deploy", "checkpoint", "ex_tempfail"]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Database",
+    "Topic :: System :: Systems Administration",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+pgyield = "pgyield.cli:main"
+
+[tool.setuptools]
+packages = ["pgyield"]
+
+[tool.setuptools.package-data]
+pgyield = ["schema.sql"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
