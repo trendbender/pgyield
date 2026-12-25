@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "Job queue on PostgreSQL where deploys go first and heavy jobs yield at checkpoints (exit 75)."
 readme = "README.md"
 license = { text = "MIT" }
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 dependencies = ["psycopg[binary]>=3.1"]
 keywords = ["postgresql", "job queue", "deploy", "checkpoint", "ex_tempfail"]
 classifiers = [
